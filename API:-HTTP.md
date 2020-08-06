@@ -38,3 +38,29 @@ API 地址: `/api/log/put/<type>/<log>?token=<token>`
 |type|任意字符串|日志的类型|
 |log|任意字符串|日志的内容|
 
+## 获取所有类型的日志
+
+API 地址: 
+* `/api/log/all?token=<token>` (获取所有)
+* `/api/log/all/<length>?token=<token>` (指定数量)
+
+|参数|值|用途|
+|:-:|:-:|:--|
+|length (可选)|任意正整数|指定获取日志的行数, 从新到旧|
+
+## 获取指定类型的日志
+
+API 地址: 
+* `/api/log/type/<type>?token=<token>` (获取所有)
+* `/api/log/type/<type>/<length>?token=<token>` (指定数量)
+
+|参数|值|用途|
+|:-:|:-:|:--|
+|type|任意字符|所需日志的类型|
+|length (可选)|任意正整数|指定获取日志的行数, 从新到旧|
+
+# Manager 配置
+*非建议使用的 API*
+
+# Bedrock Server 配置
+*非建议使用的 API*
