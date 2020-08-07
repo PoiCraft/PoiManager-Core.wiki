@@ -11,6 +11,7 @@ API 地址: `/api/*?token=<token>&type=<type>&msg=<msg>`
 
 示例:
 * `http://127.0.0.1:5500/api/cmd/list?token=debug&line=2&type=tg_bot&msg=reqiure 'list' by gggxbbb` Tg 用户 gggxbbb 通过 Tg 机器人请求服务器告知在线的玩家.
+* `http://127.0.0.1:5500/api/cmd/whitelist add gggxbbb?token=debug&line=2&type=tg_bot&msg=add 'gggxbbb' to whitelist by 114514` Tg ID 为 114514 的用户 通过 Tg 机器人添加 Xbox ID 为 gggxbbb 的玩家到服务器白名单.
 
 # 通用返回值
 返回类型: JSON
