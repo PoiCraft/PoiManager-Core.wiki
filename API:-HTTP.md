@@ -9,10 +9,6 @@ API 地址: `/api/*?token=<token>&type=<type>&msg=<msg>`
 
 **注意!** 当 `type` 与 `msg` 同时存在时才会记录进入数据库.
 
-示例:
-* `http://127.0.0.1:5500/api/cmd/list?token=debug&line=2&type=tg_bot&msg=reqiure 'list' by gggxbbb` Tg 用户 gggxbbb 通过 Tg 机器人请求服务器告知在线的玩家.
-* `http://127.0.0.1:5500/api/cmd/whitelist add gggxbbb?token=debug&line=1&type=tg_bot&msg=add 'gggxbbb' to whitelist by 114514` Tg ID 为 114514 的用户 通过 Tg 机器人添加 Xbox ID 为 gggxbbb 的玩家到服务器白名单.
-
 # 通用返回值
 返回类型: JSON
 ```JSON
@@ -59,7 +55,14 @@ API 地址: `/api/cmd/<cmd>?token=<token>&line=<line>`
 |content|Array|命令执行结果|
 
 示例:
-* `http://127.0.0.1:5500/api/cmd/list?token=debug&line=2` 获取服务器在线玩家
+* `http://127.0.0.1:5500/api/cmd/list?token=debug&line=2`
+  获取服务器在线玩家
+* `http://127.0.0.1:5500/api/cmd/list?token=debug&line=2&type=tg_bot&msg=require%20%27list%27%20by%20gggxbbb`  
+  *(`/api/cmd/list?token=debug&line=2&type=tg_bot&msg=require 'list' by gggxbbb`)*  
+  Tg 用户 gggxbbb 通过 Tg 机器人请求服务器告知在线的玩家.
+* `http://127.0.0.1:5500/api/cmd/whitelist%20add%20gggxbbb?token=debug&line=1&type=tg_bot&msg=add%20%27gggxbbb%27%20to%20whitelist%20by%20114514`  
+  *(`/api/cmd/whitelist add gggxbbb?token=debug&line=1&type=tg_bot&msg=add 'gggxbbb' to whitelist by 114514`)*  
+   Tg ID 为 114514 的用户 通过 Tg 机器人添加 Xbox ID 为 gggxbbb 的玩家到服务器白名单.
 
 # 日志
 ## 写日志
