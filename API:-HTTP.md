@@ -44,8 +44,9 @@ API 地址: `/api/cmd/<cmd>?token=<token>&line=<line>`
 |参数|类型|用途|
 |:-:|:-:|:--|
 |cmd|任意字符串,支持特殊符号及空格|发送给 `Bedrock Server` 执行的命令|
-|line (可选)|任意非负整数|指定时读取到 `line` 行输出内容便返回读取到的执行结果, 可在可确定命令返回结果行数时加快响应速度.|
+|line|任意非负整数|指定时读取到 `line` 行输出内容并返回读取到的执行结果, 无需执行结果时可指定 `0`.|
 |ignore (可选)|布尔值(true/false)|当指定 ignore=true 时, 通过此 API 执行的命令及其结果将不保留在数据库内|
+|timeout (可选)|整数|等待读取到 `line` 行日志的最长时间, 当指定 `0` 时将一直等待|
 
 返回值:
 |名称|类型|值|
@@ -58,6 +59,10 @@ API 地址: `/api/cmd/<cmd>?token=<token>&line=<line>`
 示例:
 * `http://127.0.0.1:5500/api/cmd/list?token=debug&line=2`
   获取服务器在线玩家
+* `http://127.0.0.1:5500/api/cmd/stop?token=debug&line=1&timeout=0`
+  停止 Bedrock Server 并等待其完全停止
+* `http://127.0.0.1:5500/api/cmd/restart?token=debug&line=0`
+  重新启动 Bedrock Server
 * `http://127.0.0.1:5500/api/cmd/list?token=debug&line=2&type=tg_bot&msg=require%20%27list%27%20by%20gggxbbb`  
   *(`/api/cmd/list?token=debug&line=2&type=tg_bot&msg=require 'list' by gggxbbb`)*  
   Tg 用户 gggxbbb 通过 Tg 机器人请求服务器告知在线的玩家.
